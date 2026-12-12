@@ -1,0 +1,3 @@
+# Test profile used by DevAgentHub's trusted python-pytest runner.
+# Reuse the project's declared development and runtime dependencies.
+-e .[dev]
