@@ -65,3 +65,27 @@ def test_preview_folder_reports_invalid_story_heading(tmp_path: Path) -> None:
     assert issue.file == "stories.md"
     assert issue.line == 3
     assert "### <id>: <title>" in issue.message
+
+
+def test_preview_folder_reports_duplicate_ids_regardless_of_case(tmp_path: Path) -> None:
+    write_epic(tmp_path)
+    (tmp_path / "stories.md").write_text(
+        "### US-1: Save a search\n\n"
+        "### us-1: Rename a search\n"
+        "### US-1: Delete a search\n"
+        "### Us-2: Share a search\n",
+        encoding="utf-8",
+    )
+
+    preview = preview_folder(str(tmp_path))
+
+    assert [str(issue) for issue in preview.errors] == [
+        "stories.md:3: Duplicate story ID: us-1",
+        "stories.md:4: Duplicate story ID: US-1",
+    ]
+    first, mixed_case, exact, unique = preview.stories
+    assert first.item is not None
+    assert mixed_case.item is None
+    assert exact.item is None
+    assert unique.story_id == "Us-2"
+    assert unique.item is not None

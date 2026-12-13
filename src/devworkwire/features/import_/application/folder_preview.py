@@ -149,11 +149,12 @@ def preview_folder(folder_path: str) -> FolderPreview:
                     errors.append(ValidationIssue(
                         "stories.md", line_number, "Story ID 'epic' is reserved"
                     ))
-                if story_id in story_ids:
+                story_id_key = story_id.casefold()
+                if story_id_key in story_ids:
                     errors.append(ValidationIssue(
                         "stories.md", line_number, f"Duplicate story ID: {story_id}"
                     ))
-                story_ids.add(story_id)
+                story_ids.add(story_id_key)
                 story: UserStory | None = None
                 if len(errors) == error_count:
                     try:
