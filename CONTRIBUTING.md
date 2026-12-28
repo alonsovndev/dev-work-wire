@@ -4,12 +4,15 @@ Thanks for your interest in contributing to DevWorkWire!
 
 ## How to Contribute
 
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/my-feature`
-3. Make your changes following the project conventions
-4. Write/update tests for your changes
-5. Ensure all tests pass: `pytest`
-6. Submit a pull request
+1. Work from an up-to-date `main` in the owning repository; external contributors fork it.
+2. Create a short-lived branch, for example `git switch -c feat/my-feature`.
+3. Make your changes following the project conventions; use Conventional Commits.
+4. Write/update tests for your changes.
+5. Ensure all tests pass: `pytest`.
+6. Submit a focused pull request into `main` with a Conventional Commit title and verification evidence.
+7. After checks and required review, the maintainer squash-merges the PR. Do not reuse the merged branch: start the next change from updated `main`. GitHub may automatically delete the merged remote head when configured.
+
+Do not push directly to `main` or automate approval, merge, or release on behalf of the maintainer. Follow the [engineering handbook Git standard](https://github.com/alonsovndev/engineering-handbook/blob/main/docs/git/README.md).
 
 ## PR Checklist
 
